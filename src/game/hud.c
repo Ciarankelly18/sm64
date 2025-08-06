@@ -368,7 +368,7 @@ void set_hud_camera_status(s16 status) {
  * Renders camera HUD glyphs using a table list. Depending on
  * the camera status called, a defined glyph is rendered.
  */
-void render_hud_camera_status(void) {
+ /*void render_hud_camera_status(void) {
     u8 *(*cameraLUT)[6] = segmented_to_virtual(&main_hud_camera_lut);
     s32 x = GFX_DIMENSIONS_RECT_FROM_RIGHT_EDGE(54);
     s32 y = 205;
@@ -402,7 +402,7 @@ void render_hud_camera_status(void) {
     }
 
     gSPDisplayList(gDisplayListHead++, dl_hud_img_end);
-}
+}*/
 
 /**
  * Render HUD strings using hudDisplayFlags with it's render functions,
@@ -441,7 +441,7 @@ void render_hud(void) {
             render_hud_mario_lives();
         }
 
-        if (hudDisplayFlags & HUD_DISPLAY_FLAG_COIN_COUNT) {
+        if (hudDisplayFlags) /*& HUD_DISPLAY_FLAG_COIN_COUNT)*/ {
             render_hud_coins();
         }
 
@@ -455,7 +455,7 @@ void render_hud(void) {
 
         if (hudDisplayFlags & HUD_DISPLAY_FLAG_CAMERA_AND_POWER) {
             render_hud_power_meter();
-            render_hud_camera_status();
+            
         }
 
         if (hudDisplayFlags & HUD_DISPLAY_FLAG_TIMER) {
